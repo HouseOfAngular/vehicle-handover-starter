@@ -5,11 +5,13 @@ cd "$(dirname "$0")"
 
 source ./check-node.sh
 
-if [ ! -d frontend/node_modules ]; then
-  (cd frontend && npm ci)
-fi
+for app in backend frontend; do
+  if [ ! -d "$app/node_modules" ]; then
+    (cd "$app" && npm ci)
+  fi
+done
 
-(cd backend && exec ./mvnw spring-boot:run) &
+(cd backend && exec node_modules/.bin/nest start --watch) &
 backend_pid=$!
 (cd frontend && exec node_modules/.bin/ng serve) &
 frontend_pid=$!

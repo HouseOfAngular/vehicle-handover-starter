@@ -6,18 +6,20 @@ cd "$(dirname "$0")"
 
 source ./check-node.sh
 
-backend_status=0
-(cd backend && ./mvnw test) || backend_status=$?
-
-frontend_status=0
-(
+run_tests() (
   set -e
-  cd frontend
+  cd "$1"
   if [ ! -d node_modules ]; then
     npm ci
   fi
   npm test
-) || frontend_status=$?
+)
+
+backend_status=0
+run_tests backend || backend_status=$?
+
+frontend_status=0
+run_tests frontend || frontend_status=$?
 
 result() {
   if [ "$1" -eq 0 ]; then echo "PASSED"; else echo "FAILED (exit code $1)"; fi

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fails with a readable message when Node.js is missing or older than the Angular CLI needs.
-# Sourced by run.sh and test.sh; the supported range matches "engines" in frontend/package.json.
+# Sourced by run.sh and test.sh; the supported range matches "engines" in backend/package.json and
+# frontend/package.json.
 
 if ! command -v node >/dev/null 2>&1; then
   echo "ERROR: Node.js not found. Install Node.js 22.22.3+ (22.x) or 24.15+ (see README.md, .nvmrc)." >&2
