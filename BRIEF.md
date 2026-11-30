@@ -50,9 +50,9 @@ Możliwe wartości `reason`: `NOT_VERIFIED`, `EXPIRED`, `NO_HANDOVER_DATE`.
 
 ## Jak oddać pracę
 
-- Repozytorium z historią git. Commituj często, nie jednym commitem na koniec.
+- Publiczne repozytorium na GitHubie (fork też się nada) z historią git. Commituj często, nie jednym commitem na koniec.
 - Pełne logi sesji z AI, bez wycinania. Dla Claude Code to pliki z `~/.claude/projects/` dla tego repo; dla innych narzędzi eksport rozmowy.
-- Po oddaniu umówimy 30 minut rozmowy, na której pokażesz swój setup na ekranie i wprowadzisz jedną zmianę na żywo.
+- Odezwiemy się tylko wtedy, gdy Twoje rozwiązanie nam się spodoba. Umówimy wtedy rozmowę na 1–2 godziny, na której pokażesz swój setup na ekranie i wprowadzisz jedną zmianę na żywo.
 
 Oceniamy analizę wymagań, kontekst dla agenta, działanie skilla na nowej encji, poprawność reguł biznesowych i Twoje decyzje. Nie oceniamy liczby promptów ani wyglądu UI ponad poziom modułu pojazdów.
 
