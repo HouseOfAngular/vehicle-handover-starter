@@ -1,4 +1,11 @@
-import { JsonDate, JsonEnum, JsonInteger, JsonString, jsonFieldsOf } from './json-types';
+import {
+  JsonBoolean,
+  JsonDate,
+  JsonEnum,
+  JsonInteger,
+  JsonString,
+  jsonFieldsOf,
+} from './json-types';
 
 enum Color {
   RED = 'RED',
@@ -10,6 +17,7 @@ class Example {
   @JsonInteger() count!: number;
   @JsonEnum(Color) color!: Color;
   @JsonDate() date!: string;
+  @JsonBoolean() flag!: boolean;
 }
 
 const read = (field: keyof Example, value: unknown) => jsonFieldsOf(Example)!.get(field)!(value);
@@ -17,7 +25,7 @@ const INVALID = { error: 'has an invalid value' };
 
 describe('JSON field readers', () => {
   it('lists the fields of a DTO in declaration order', () => {
-    expect([...jsonFieldsOf(Example)!.keys()]).toEqual(['text', 'count', 'color', 'date']);
+    expect([...jsonFieldsOf(Example)!.keys()]).toEqual(['text', 'count', 'color', 'date', 'flag']);
   });
 
   it.each([
@@ -45,6 +53,17 @@ describe('JSON field readers', () => {
     ['date', [2026, 12, 15], { value: '2026-12-15' }],
     ['date', 0, { value: '1970-01-01' }],
     ['date', true, INVALID],
+    ['flag', null, { value: null }],
+    ['flag', true, { value: true }],
+    ['flag', false, { value: false }],
+    ['flag', ' TRUE ', { value: true }],
+    ['flag', 'false', { value: false }],
+    ['flag', '', { value: null }],
+    ['flag', 0, { value: false }],
+    ['flag', 1, { value: true }],
+    ['flag', 'yes', INVALID],
+    ['flag', 1.5, INVALID],
+    ['flag', [true], INVALID],
   ] as const)('%s reads %j as %j', (field, value, expected) => {
     expect(read(field, value)).toEqual(expected);
   });

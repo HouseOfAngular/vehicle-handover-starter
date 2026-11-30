@@ -17,6 +17,8 @@ import { migrations } from './migrations';
       synchronize: false,
       migrations,
       migrationsRun: true,
+      // An in-memory database never becomes reachable later: fail at once instead of retrying.
+      retryAttempts: 0,
     }),
   ],
 })

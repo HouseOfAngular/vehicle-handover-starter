@@ -2,7 +2,8 @@ import 'reflect-metadata';
 
 /**
  * How a request body field is read from JSON. Every field of a request DTO needs exactly one of
- * `@JsonString()`, `@JsonInteger()`, `@JsonEnum()` or `@JsonDate()`; fields without one are not read.
+ * `@JsonString()`, `@JsonInteger()`, `@JsonBoolean()`, `@JsonEnum()` or `@JsonDate()`; a field without
+ * one is silently left out of the request, so its value is always `null`.
  *
  * Reading happens before validation. A value of the wrong type stops the request with a single error
  * for that field ("has an invalid value", or "must be one of: ..." for enums) and no other checks run.
@@ -26,6 +27,11 @@ export function JsonString(): PropertyDecorator {
 /** A whole number in the 32-bit range. Decimals are cut to the whole part; numeric text is accepted. */
 export function JsonInteger(): PropertyDecorator {
   return jsonField(readInteger);
+}
+
+/** `true` or `false`. The texts `"true"` and `"false"` are accepted; a number is `true` unless it is 0. */
+export function JsonBoolean(): PropertyDecorator {
+  return jsonField(readBoolean);
 }
 
 /** One of the values of a string enum. A number is taken as the position of the value in the enum. */
@@ -71,6 +77,19 @@ function readInteger(value: unknown): JsonReadResult {
 
 function toInteger(value: number): JsonReadResult {
   return value >= INT_MIN && value <= INT_MAX ? { value } : INVALID_VALUE;
+}
+
+function readBoolean(value: unknown): JsonReadResult {
+  if (value == null) return { value: null };
+  if (typeof value === 'boolean') return { value };
+  if (typeof value === 'number')
+    return Number.isInteger(value) ? { value: value !== 0 } : INVALID_VALUE;
+  if (typeof value === 'string') {
+    const text = value.trim().toLowerCase();
+    if (text === '') return { value: null };
+    if (text === 'true' || text === 'false') return { value: text === 'true' };
+  }
+  return INVALID_VALUE;
 }
 
 function enumReader(values: string[]): JsonReader {
