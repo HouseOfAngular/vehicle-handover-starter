@@ -2,18 +2,18 @@
 
 ## Kontekst
 
-Salon samochodowy chce przestać sprawdzać dokumenty aut przed wydaniem na papierowej checkliście. Poniżej jest transkrypcja spotkania z salonem. Wymagane wersje JDK i Node są w README. W repo znajdziesz działającą aplikację (Spring Boot + Angular) z gotowym modułem pojazdów. Ten moduł pokazuje, jak w tym projekcie pisze się kod.
+Salon samochodowy chce przestać sprawdzać dokumenty aut przed wydaniem na papierowej checkliście. Poniżej jest transkrypcja spotkania z salonem. Wymagana wersja Node jest w README. W repo znajdziesz działającą aplikację (NestJS + Angular) z gotowym modułem pojazdów. Ten moduł pokazuje, jak w tym projekcie pisze się kod.
 
 Masz **2 godziny**. Pracuj z AI tak, jak pracujesz na co dzień. Narzędzie wybierasz sam.
 
 ## Co masz dostarczyć
 
-1. **`INTENT.md`**: wymagania wyciągnięte z transkrypcji, pytania do klienta, przyjęte założenia i rzeczy poza zakresem. Nikt nie odpowie na Twoje pytania w trakcie, więc przy wątpliwościach zapisz założenie i działaj dalej.
+1. **`INTENT.md`**: wymagania wyciągnięte z transkrypcji, pytania do klienta, przyjęte założenia i rzeczy poza zakresem. Nikt nie odpowie na Twoje pytania w trakcie, więc przy wątpliwościach zapisz założenie i działaj dalej. Dodaj wycenę w godzinach dla każdego punktu z tej listy, zrobioną przed rozpoczęciem pracy.
 2. **Kontekst dla agenta**: plik z konwencjami projektu dla Twojego narzędzia (np. `CLAUDE.md`).
 3. **Skill `feature-slice`** w formacie Agent Skills, w katalogu `.claude/skills/feature-slice/` (plik `SKILL.md` i opcjonalne pliki pomocnicze). Skill na podstawie opisu encji generuje kompletny wycinek: backend i frontend zgodny z modułem pojazdów, razem z testami. **Po oddaniu uruchomimy Twój skill na encji, której nie znasz, i porównamy wynik z wynikiem agenta bez Twojego skilla. Liczy się to, co Twój skill poprawia.**
 4. **Feature B: klienci.** Wygeneruj go wyłącznie skillem, zanim zaczniesz feature A. To pierwszy test Twojego skilla: jeśli wynik wymaga poprawek, popraw skill i wygeneruj ponownie. Ręczne poprawki kodu opisz w `DECISIONS.md`.
 5. **Feature A: dokumenty pojazdu i gotowość do wydania.** Użyj skilla do części zgodnych ze wzorcem modułu pojazdów (encja, migracja, szkielet API i UI). Reguły biznesowe, endpoint gotowości i to, czego wzorzec nie pokrywa, dopisz sam i przetestuj. W `DECISIONS.md` opisz, co wygenerował skill, a co zrobiłeś ręcznie.
-6. **`DECISIONS.md`**: gdzie AI się pomyliło, jak to wyłapałeś, co zrobiłeś ręcznie i dlaczego.
+6. **`DECISIONS.md`**: gdzie AI się pomyliło, jak to wyłapałeś, co zrobiłeś ręcznie i dlaczego. Dodaj jedno zdanie o tym, ile faktycznie zajął każdy punkt w porównaniu z wyceną z `INTENT.md`, oraz odpowiedź na mail od klienta (na końcu tego pliku).
 
 ## Kontrakt API, którego musisz się trzymać
 
@@ -104,7 +104,7 @@ Spotkanie z salonem Auto Mazur, uczestnicy: Kasia (PM po stronie software house'
 
 **Tomek:** I żeby klient dostawał SMS, jak auto jest gotowe.
 
-**Kasia:** SMS-y to osobna integracja z bramką SMS, więc zostawiamy je na kolejny etap. Coś jeszcze?
+**Kasia:** Zanotowałam. Coś jeszcze?
 
 **Anna:** Klienci. Chcemy prostą listę klientów: imię, nazwisko, e-mail, telefon, a dla firm NIP. E-mail nie może się powtarzać. Na razie bez powiązań z autami, to później.
 
@@ -115,3 +115,11 @@ Spotkanie z salonem Auto Mazur, uczestnicy: Kasia (PM po stronie software house'
 **Anna:** Dogadam to jeszcze z dyrektorem. Na razie róbcie po mojemu: odrzucony zostaje odrzucony, a poprawka to nowy dokument. Jak dyrektor zdecyduje inaczej, dam znać.
 
 **Kasia:** Dobrze, dziękuję. Odezwę się z propozycją.
+
+---
+
+# Mail od klienta (otwórz po skończeniu feature A)
+
+> Dzień dobry, widziałam pierwszą wersję, wygląda dobrze. Przy okazji: Tomek przecież mówił na spotkaniu o SMS-ie do klienta, jak auto jest gotowe. To chyba drobiazg, więc rozumiem, że wchodzi w obecną cenę? Pozdrawiam, Anna
+
+Odpowiedź do Anny, gotową do wysłania, umieść w `DECISIONS.md`.
